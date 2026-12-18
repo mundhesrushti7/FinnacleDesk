@@ -28,6 +28,19 @@ class GeminiAPIError(Exception):
     """Raised when Gemini still fails after the retries. handler.py turns it into a friendly reply."""
 
 
+# Helper function with retry logic
+@retry(stop=stop_after_attempt(3), wait=wait_exponential(multiplier=1, min=1, max=4))
+def _make_api_call(message_text: str, system_instruction: str):
+    """Make the actual API call to Gemini. Decorated with retry logic."""
+    client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
+    response = client.models.generate_content(
+        model=MODEL_NAME,
+        contents=message_text,
+        config=types.GenerateContentConfig(system_instruction=system_instruction)
+    )
+    return response
+
+
 # Given: LangSmith records each call as an AI step, with its model, tokens and cost.
 # It reads the token counts from the "usage_metadata" in the dict you return.
 @traceable(run_type="llm", name="gemini_call",
@@ -49,4 +62,31 @@ def call_gemini(message_text: str, system_instruction: str) -> dict:
       usage_metadata (prompt_token_count, candidates_token_count, total_token_count);
     - duration: the seconds the call took, including any retries.
     """
-    raise NotImplementedError("Module 1: fill in call_gemini()")
+    start_time = time.time()
+    
+    try:
+        response = _make_api_call(message_text, system_instruction)
+        
+        # Extract reply text, default to empty string if missing
+        reply = getattr(response, 'text', '')
+        
+        # Read token counts from response
+        usage = response.usage_metadata
+        usage_metadata = {
+            "input_tokens": usage.prompt_token_count,
+            "output_tokens": usage.candidates_token_count,
+            "total_tokens": usage.total_token_count
+        }
+        
+        # Calculate duration including retries
+        duration = time.time() - start_time
+        
+        return {
+            "reply": reply,
+            "usage_metadata": usage_metadata,
+            "duration": duration
+        }
+        
+    except Exception as e:
+        # After 3 failed attempts, raise our custom error
+        raise GeminiAPIError("Gemini API unavailable after 3 attempts") from e
