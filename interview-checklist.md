@@ -38,8 +38,8 @@ For each question, write two or three sentences in your own words, with one real
 1.
 2.
 3.
-4.
+4.In Module 1, I implemented a retry mechanism for Gemini API failures. It makes a maximum of 3 attempts, waiting 1 second and then 2 seconds between retries. If all attempts fail, it raises GeminiAPIError, which is converted into a friendly message by handler.py.
 5.
 6.
-7.
+7.My first Gemini response used 81 tokens and took 5.4 seconds, including the full AI call. My second response used 50 tokens and took 3.3 seconds. The application displays the actual token usage and response duration for monitoring performance.
 8.
