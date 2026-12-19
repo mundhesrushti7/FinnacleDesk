@@ -37,7 +37,7 @@ For each question, write two or three sentences in your own words, with one real
 
 1.
 2. In Module 2, I implemented found_rule_ids() in handbook_search.py to validate citations. It extracts rule IDs from Gemini's reply using regex, then filters them against a set of IDs from the search results. This prevents hallucinated rule IDs like FIN-099 from appearing as sources—when tested, the reply mentioned FIN-099 but it had no citation because the search never found it.
-3.
+3. In Module 3a, I implemented get_my_expense_claims in finnacle_mcp_server/server.py with no input parameters—the AI model cannot specify whose claims to fetch. The tool reads the employee ID from ctx.request_context.meta.asker_id, which is set by mcp_runtime.py at the system level, never from user input. When I tested it as E017, only EXP-0033 was returned; as E012, only their two claims appeared.
 4.In Module 1, I implemented a retry mechanism for Gemini API failures. It makes a maximum of 3 attempts, waiting 1 second and then 2 seconds between retries. If all attempts fail, it raises GeminiAPIError, which is converted into a friendly message by handler.py.
 5.
 6. In Module 2, I implemented search() in handbook_search.py using cosine similarity on embeddings. The question is converted to a 768-dimension vector using Gemini's embedding model, then Chroma queries its index to find the TOP_K (5) closest rule vectors. Each passage gets a score from 0 to 1 (calculated as 1 minus cosine distance), and results are returned best-first—my meal limit question found FIN-001 with a 0.71 score.
