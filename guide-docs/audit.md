@@ -241,3 +241,8 @@ Follow the classroom G.U.I.D.E. workflow in `.kiro/steering/`. Before you write 
 **Student said:** "YES"
 **Done:** Module 4 complete. decide_claim() implements three rules in pure Python: FIN-001 meal limit by grade, FIN-003 30-day deadline (using datetime.date), FIN-008 duplicate detection (using normalized vendor set). Decision logic refuses duplicates and late claims, escalates unclear cases to manager review, approves only when all three checks pass. All tests pass (11 module + 43 total), integration test approved RC-14, check.py 8/8 passed.
 **Decision:** Ready to stage files and commit.
+
+## Commit, 2026-12-19T15:54:05Z
+**Student said:** "Module 4: Implement decide_claim with three rules"
+**Done:** Committed 7 files (claim_rules.py modified, 6 guide-docs files created). Working tree clean.
+**Decision:** Module 4 complete.
