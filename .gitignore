@@ -24,9 +24,10 @@ env/
 .uv/
 
 # ChromaDB index (Module 2)
-chroma_data/
-chroma.sqlite3
-*.parquet
+# Note: chroma_data/ is now committed for deployment
+# chroma_data/
+# chroma.sqlite3
+# *.parquet
 
 # IDE
 .vscode/
