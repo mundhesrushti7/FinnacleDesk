@@ -1,0 +1,17 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+htmlcov/
+guide-docs/
+guide-history/
+labs/
+tests/
+evals/
+checklists/
+*.md
+!README.md
+.git/
+.gitignore

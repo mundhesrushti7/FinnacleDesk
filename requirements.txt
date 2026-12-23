@@ -1,0 +1,13 @@
+fastapi
+uvicorn[standard]
+google-genai
+langsmith
+python-dotenv
+tenacity
+httpx
+chromadb==1.5.9
+mcp==1.30.0
+langgraph==1.2.16
+pydantic>=2.0
+python-multipart==0.0.34
+pyyaml==6.0.3
